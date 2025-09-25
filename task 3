@@ -1,0 +1,38 @@
+// GuessANumber.java
+import java.util.Scanner;
+import java.util.Random;
+
+public class GuessANumber {
+
+    private int numberToGuess; // det tal brugeren skal gætte
+    private Scanner scanner;
+
+    // Constructor
+    public GuessANumber() {
+        Random random = new Random();
+        numberToGuess = random.nextInt(100) + 1; // tal mellem 1 og 100
+        scanner = new Scanner(System.in);
+    }
+
+    // 3.a: makeAGuess method 
+    public void makeAGuess() {
+        System.out.println("Guess a number between 1 and 100:");
+        int guess = scanner.nextInt();
+
+        if (guess == numberToGuess) {
+            System.out.println("Congratulations! You guessed the number: " + numberToGuess);
+        } else if (guess < numberToGuess) {
+            System.out.println("Too low! Try again.");
+            makeAGuess(); // rekursion: kalder sig selv
+        } else {
+            System.out.println("Too high! Try again.");
+            makeAGuess(); // rekursion: kalder sig selv
+        }
+    }
+
+    // Main method for at starte spillet
+    public static void main(String[] args) {
+        GuessANumber game = new GuessANumber();
+        game.makeAGuess();
+    }
+}

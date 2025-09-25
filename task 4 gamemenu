@@ -1,0 +1,20 @@
+// GameMenu.java
+import java.util.ArrayList;
+
+public class GameMenu {
+    // 4.b: privat instance variable
+    private ArrayList<String> actions;
+
+    // 4.c + 4.d: constructor med ArrayList parameter
+    public GameMenu(ArrayList<String> actions) {
+        this.actions = actions;
+    }
+
+    // 4.h: metode til display af menu
+    public void displayMenu() {
+        System.out.println("=== Game Menu ===");
+        for (String action : actions) {
+            System.out.println(action);
+        }
+    }
+}
